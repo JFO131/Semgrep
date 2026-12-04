@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<body>
+  <form id="f">
+    <input id="nombre" placeholder="Nombre" required>
+    <input id="correo" type="email" placeholder="Correo" required>
+    <button type="submit">Confirmar</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const res = await fetch("/usuarios", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: nombre.value, correo: correo.value })
+      });
+      msg.textContent = res.ok ? "Guardado" : "Error";
+      if (res.ok) f.reset();
+    };
+  </script>
+</body>
+</html>
